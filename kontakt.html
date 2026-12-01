@@ -5,7 +5,7 @@
 <title>Kontakt — Napište mi | Button People</title>
 <meta name="description" content="Kontaktujte Miroslava Vosyku z Button People. Odpovím do 24 hodin. Bez prodejního tlaku — jen odpovědi na vaše otázky.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="style.css?v3">
+<link rel="stylesheet" href="style.css?v4">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
@@ -197,7 +197,7 @@
   var apiKey = 'i49GZM31Bb6n3z7v4hp0zX854QYO2nFPlU8068B80kE';
   var lat = 49.41617;
   var lon = 14.68164;
-  var map = L.map('mapa', { scrollWheelZoom: false }).setView([lat, lon], 16);
+  var map = L.map('mapa', { scrollWheelZoom: false }).setView([49.56, 14.55], 8);
 
   L.tileLayer('https://api.mapy.com/v1/maptiles/basic/256/{z}/{x}/{y}?apikey=' + apiKey, {
     attribution: '<a href="https://api.mapy.com/copyright" target="_blank" rel="noopener">© Seznam.cz a.s. a další</a>',
@@ -209,7 +209,7 @@
     onAdd: function () {
       var wrap = L.DomUtil.create('div', 'mapy-logo');
       var link = L.DomUtil.create('a', '', wrap);
-      link.href = 'https://mapy.com/zakladni?x=' + lon + '&y=' + lat + '&z=16&source=addr';
+      link.href = 'https://mapy.com/zakladni?x=14.55&y=49.56&z=8';
       link.target = '_blank';
       link.rel = 'noopener';
       link.innerHTML = '<img src="https://api.mapy.com/img/api/logo.svg" alt="Mapy.com">';
