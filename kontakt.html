@@ -135,7 +135,7 @@
           <div class="v">Do 24 hodin.</div>
         </div>
       </div>
-      <div id="mapa" class="contact-map" role="region" aria-label="Mapa provozovny v ulici Jesenského v Táboře"></div>
+      <div id="mapa" class="contact-map" role="region" aria-label="Mapa provozovny v Táboře a obcí, kde proběhla spolupráce"></div>
     </div>
   </div>
 </section>
@@ -204,22 +204,90 @@
     maxZoom: 19
   }).addTo(map);
 
+  var logoLink;
   var Logo = L.Control.extend({
     options: { position: 'bottomleft' },
     onAdd: function () {
       var wrap = L.DomUtil.create('div', 'mapy-logo');
-      var link = L.DomUtil.create('a', '', wrap);
-      link.href = 'https://mapy.com/zakladni?x=14.55&y=49.56&z=8';
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.innerHTML = '<img src="https://api.mapy.com/img/api/logo.svg" alt="Mapy.com">';
-      L.DomEvent.disableClickPropagation(link);
+      logoLink = L.DomUtil.create('a', '', wrap);
+      logoLink.href = 'https://mapy.com/zakladni?x=14.9&y=49.6&z=7';
+      logoLink.target = '_blank';
+      logoLink.rel = 'noopener';
+      logoLink.innerHTML = '<img src="https://api.mapy.com/img/api/logo.svg" alt="Mapy.com">';
+      L.DomEvent.disableClickPropagation(logoLink);
       return wrap;
     }
   });
   new Logo().addTo(map);
 
+  var places = [
+    ['Bačkov', 49.73291, 15.45906],
+    ['Blatná', 49.42489, 13.88176],
+    ['Bošilec', 49.14931, 14.64622],
+    ['Borotín', 49.50503, 14.61296],
+    ['Brno', 49.20022, 16.60784],
+    ['Bystřice', 49.73213, 14.66740],
+    ['Černovice', 49.37265, 14.96089],
+    ['Chotoviny', 49.47803, 14.67694],
+    ['Dolní Bukovsko', 49.17086, 14.58127],
+    ['Dubovice', 49.43259, 15.17458],
+    ['Habry', 49.75603, 15.48486],
+    ['Heřmaničky', 49.60531, 14.58248],
+    ['Hlincová Hora', 48.98362, 14.56446],
+    ['Horažďovice', 49.32069, 13.70100],
+    ['Hradiště', 49.43933, 13.75609],
+    ['Hrejkovice', 49.47437, 14.29081],
+    ['Jihlávka', 49.26112, 15.29247],
+    ['Jindřichův Hradec', 49.14404, 15.00301],
+    ['Janovice nad Úhlavou', 49.34515, 13.21813],
+    ['Jesenice', 49.60774, 14.47812],
+    ['Jistebnice', 49.48553, 14.52760],
+    ['Kamenný Újezd', 48.89753, 14.44638],
+    ['Klec', 49.09954, 14.74804],
+    ['Kojčice', 49.47595, 15.25590],
+    ['Kostěnice', 50.00957, 15.90369],
+    ['Kramolna', 50.42070, 16.13481],
+    ['Litvínovice', 48.96207, 14.45146],
+    ['Lomnice nad Lužnicí', 49.08468, 14.71727],
+    ['Loučeň', 50.28537, 15.02049],
+    ['Mezno', 49.53452, 14.64493],
+    ['Moraveč', 49.40908, 15.07687],
+    ['Mukařov', 49.99115, 14.74155],
+    ['Mysletín', 49.47659, 15.36821],
+    ['Nalžovice', 49.69859, 14.37075],
+    ['Nemyšl', 49.51369, 14.69241],
+    ['Nežetice', 48.84984, 14.58623],
+    ['Pelhřimov', 49.43134, 15.22336],
+    ['Planá nad Lužnicí', 49.35444, 14.70147],
+    ['Počátky', 49.26020, 15.24022],
+    ['Praha', 50.08355, 14.43414],
+    ['Skalice', 49.30337, 14.69520],
+    ['Sezimovo Ústí', 49.38519, 14.68480],
+    ['Střezimíř', 49.53200, 14.61133],
+    ['Tábor', 49.41441, 14.65780],
+    ['Třemošná', 49.81584, 13.39499],
+    ['Týn nad Vltavou', 49.22340, 14.42057],
+    ['Trpišovice', 49.65518, 15.33218],
+    ['Úsilov', 49.39685, 13.12696],
+    ['Žirov', 49.46425, 15.32360],
+    ['Žirovnice', 49.25318, 15.18824]
+  ];
+
+  places.forEach(function (place) {
+    L.circleMarker([place[1], place[2]], {
+      radius: 6,
+      color: '#145214',
+      weight: 1,
+      fillColor: '#3AAA36',
+      fillOpacity: 1
+    }).addTo(map).bindTooltip(place[0], { direction: 'top', opacity: 0.95 }).bindPopup(place[0]);
+  });
+
   L.marker([lat, lon]).addTo(map).bindPopup('Button People<br>ul. Jesenského, Tábor');
+
+  map.fitBounds(places.map(function (place) { return [place[1], place[2]]; }), { padding: [18, 18], animate: false });
+  var center = map.getCenter();
+  logoLink.href = 'https://mapy.com/zakladni?x=' + center.lng.toFixed(2) + '&y=' + center.lat.toFixed(2) + '&z=' + map.getZoom();
 
   map.on('click', function () { map.scrollWheelZoom.enable(); });
   map.on('mouseout', function () { map.scrollWheelZoom.disable(); });
