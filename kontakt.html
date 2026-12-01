@@ -5,7 +5,8 @@
 <title>Kontakt — Napište mi | Button People</title>
 <meta name="description" content="Kontaktujte Miroslava Vosyku z Button People. Odpovím do 24 hodin. Bez prodejního tlaku — jen odpovědi na vaše otázky.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="style.css?v2">
+<link rel="stylesheet" href="style.css?v3">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 
@@ -134,10 +135,7 @@
           <div class="v">Do 24 hodin.</div>
         </div>
       </div>
-      <div style="aspect-ratio:16/10;background:linear-gradient(135deg,#e5ede2,#c3d3bd);border-radius:18px;margin-top:8px;position:relative;overflow:hidden">
-        <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,0.05) 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,rgba(0,0,0,0.05) 0 1px,transparent 1px 24px)"></div>
-        <div style="position:absolute;left:45%;top:50%;width:32px;height:32px;border-radius:50% 50% 50% 0;background:var(--bp-green);transform:translate(-50%,-100%) rotate(-45deg);box-shadow:0 6px 16px rgba(0,0,0,.2)"></div>
-      </div>
+      <div id="mapa" class="contact-map" role="region" aria-label="Mapa provozovny v ulici Jesenského v Táboře"></div>
     </div>
   </div>
 </section>
@@ -193,6 +191,40 @@
   </div>
 </footer>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+  var apiKey = 'i49GZM31Bb6n3z7v4hp0zX854QYO2nFPlU8068B80kE';
+  var lat = 49.41617;
+  var lon = 14.68164;
+  var map = L.map('mapa', { scrollWheelZoom: false }).setView([lat, lon], 16);
+
+  L.tileLayer('https://api.mapy.com/v1/maptiles/basic/256/{z}/{x}/{y}?apikey=' + apiKey, {
+    attribution: '<a href="https://api.mapy.com/copyright" target="_blank" rel="noopener">© Seznam.cz a.s. a další</a>',
+    maxZoom: 19
+  }).addTo(map);
+
+  var Logo = L.Control.extend({
+    options: { position: 'bottomleft' },
+    onAdd: function () {
+      var wrap = L.DomUtil.create('div', 'mapy-logo');
+      var link = L.DomUtil.create('a', '', wrap);
+      link.href = 'https://mapy.com/zakladni?x=' + lon + '&y=' + lat + '&z=16&source=addr';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.innerHTML = '<img src="https://api.mapy.com/img/api/logo.svg" alt="Mapy.com">';
+      L.DomEvent.disableClickPropagation(link);
+      return wrap;
+    }
+  });
+  new Logo().addTo(map);
+
+  L.marker([lat, lon]).addTo(map).bindPopup('Button People<br>ul. Jesenského, Tábor');
+
+  map.on('click', function () { map.scrollWheelZoom.enable(); });
+  map.on('mouseout', function () { map.scrollWheelZoom.disable(); });
+})();
+</script>
 <script>
 document.querySelector('.contact-fields').addEventListener('submit', async function(e) {
   e.preventDefault();
